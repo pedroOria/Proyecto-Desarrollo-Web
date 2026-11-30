@@ -3,6 +3,7 @@
 
 const express = require('express');
 const almacen = require('../utils/almacen');
+const apiKey = require('../middleware/apiKey');
 
 const router = express.Router();
 
@@ -73,6 +74,15 @@ router.post('/', (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'No se pudo registrar el pedido' });
+  }
+});
+
+router.get('/', apiKey, (req, res) => {
+  try {
+    res.json(almacen.leer('pedidos'));
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'No se pudieron leer los pedidos' });
   }
 });
 

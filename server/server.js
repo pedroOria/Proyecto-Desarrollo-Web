@@ -1,4 +1,11 @@
 // server/server.js
+// Carga las variables del archivo .env (por ejemplo API_KEY)
+try {
+  process.loadEnvFile();
+} catch {
+  // Si no existe .env, se usan las variables del sistema
+}
+
 const express = require('express');
 const path = require('path');
 
