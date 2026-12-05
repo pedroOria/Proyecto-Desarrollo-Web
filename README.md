@@ -92,7 +92,7 @@ Los archivos `server/data/pedidos.json` y `server/data/contactos.json` se crean 
 
 ## Anexos
 
-- Video demo: 
+- Video demo: https://drive.google.com/file/d/1vLkFyHmmm7zASyIoJb64Hti1F22VWUPx/view?usp=sharing
 - informe final: https://docs.google.com/document/d/1X2MqRTa87qfU-fF1rqcNgR-lkJShmqGv/edit?usp=sharing&ouid=100183648397978686398&rtpof=true&sd=true
 
 ## Equipo
@@ -100,6 +100,3 @@ Los archivos `server/data/pedidos.json` y `server/data/contactos.json` se crean 
 - Walter Vega | Desarrollador Front-en
 - Max Lazaro  | Desarrollador back-end
 - Diogo Jara  | QA y Documentación
-
-## Uso de IA
-Documentar las herramientas utilizadas, sus usos y cómo se verificaron las sugerencias, según las indicaciones del curso.
