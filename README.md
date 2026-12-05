@@ -5,26 +5,30 @@ Sitio web para una MYPE gastronómica ficticia de Lambayeque, orientado a centra
 ## Objetivo
 Reducir pedidos perdidos o mal registrados, mantener un catálogo visible y ofrecer una experiencia de pedido sencilla desde móvil o escritorio.
 
-## Alcance inicial (front-end)
+## Alcance
+
 - Página de inicio con presentación del restaurante.
-- Catálogo con productos, categorías y precios.
-- Carrito / módulo **Mi pedido**, con cantidades y total.
-- Formulario de datos del pedido y confirmación visual.
-- Contacto e información del negocio.
+- Catálogo de productos con categorías y precios, cargado desde la API.
+- Módulo **Mi pedido**: agregar y quitar productos, con total calculado.
+- Registro del pedido en el servidor, con confirmación al usuario.
+- Formulario de contacto validado en cliente y servidor.
+- Aviso de privacidad con consentimiento explícito (casilla no premarcada).
+- Consulta de pedidos protegida con API key.
 - Diseño responsive y criterios básicos de accesibilidad.
 
-> La interfaz inicialmente usa datos de demostración. La integración con Node.js/Express y la API REST se implementará posteriormente.
+## Stack
 
-## Stack previsto
-- HTML5
-- CSS3
-- JavaScript (ES6+)
-- Bootstrap 5.3
-- Próxima etapa: Node.js + Express + API REST + almacenamiento JSON
+| Capa | Tecnología |
+|---|---|
+| Front-end | HTML5, CSS3, JavaScript (ES6+), Bootstrap 5.3 |
+| Back-end | Node.js, Express |
+| Datos | Archivos JSON (`fs`) |
+| Herramientas | VS Code, Git y GitHub, nodemon, Postman |
 
 ## Estructura
+
 ```text
-Sabores_Nortenos/
+Proyecto-Desarrollo-Web/
 ├── index.html
 ├── pages/
 │   ├── menu.html
@@ -33,31 +37,66 @@ Sabores_Nortenos/
 ├── assets/
 │   ├── css/styles.css
 │   ├── js/
-│   │   ├── app.js
-│   │   ├── catalogo.js
-│   │   └── pedido.js
-│   └── images/ (imágenes por agregar)
+│   │   ├── app.js          carrito, precios y formulario de contacto
+│   │   ├── catalogo.js     catálogo (GET /api/productos)
+│   │   └── pedido.js       Mi pedido (POST /api/pedidos)
+│   └── images/
+├── server/
+│   ├── server.js           servidor Express y archivos estáticos
+│   ├── routes/
+│   │   ├── productos.js
+│   │   ├── pedidos.js
+│   │   └── contactos.js
+│   ├── middleware/
+│   │   └── apiKey.js       autorización por API key
+│   ├── utils/
+│   │   └── almacen.js      lectura y escritura de JSON
+│   └── data/
+│       └── productos.json
+├── .env_test               plantilla de variables de entorno
+├── package.json
 └── README.md
 ```
 
-## Ejecutar
-1. Clonar el repositorio.
-2. Abrir la carpeta en VS Code.
-3. Ejecutar `index.html` usando Live Server.
+## Instalación y ejecución
 
-## Próximas etapas
-1. Definir historias de usuario y criterios de aceptación.
-2. Completar el catálogo con productos reales y fotografías.
-3. Implementar y probar el carrito y formularios.
-4. Crear API con Express (`GET /api/productos`, `GET /api/productos/:id`, `POST /api/pedidos`, `POST /api/contacto`).
-5. Integrar el front-end con `fetch()`.
-6. Evaluar accesibilidad, privacidad y seguridad.
+Requiere Node.js 20.12 o superior.
+
+1. Clonar el repositorio.
+2. Instalar dependencias: `npm install`
+3. Crear el archivo `.env` a partir de la plantilla: `Copy-Item .env_test .env` (en PowerShell) y cambiar `API_KEY` por una clave propia.
+4. Iniciar el servidor: `npm run dev`
+5. Abrir <http://localhost:3000>
+
+El front-end lo sirve el mismo servidor Express, por lo que ya no se usa Live Server.
+Los archivos `server/data/pedidos.json` y `server/data/contactos.json` se crean automáticamente y no se suben al repositorio.
+
+## API REST
+
+| Método | Ruta | Entrada | Respuesta | Acceso |
+|---|---|---|---|---|
+| GET | `/api/productos` | — | `200` lista de productos | Público |
+| GET | `/api/productos/:id` | `id` numérico en la ruta | `200` producto · `400` id inválido · `404` no existe | Público |
+| POST | `/api/pedidos` | JSON: `name`, `phone`, `notes` (opcional), `privacy` (`true`), `items` (`[{ id, quantity }]`) | `201` `{ id, total }` · `400` `{ errores }` | Público |
+| POST | `/api/contacto` | JSON: `name`, `email`, `message`, `privacy` (`true`) | `201` `{ id }` · `400` `{ errores }` | Público |
+| GET | `/api/pedidos` | Cabecera `x-api-key` | `200` lista de pedidos · `401` no autorizado | Con API key |
+
+## Seguridad y privacidad
+
+- Validación de todos los datos en el servidor (tipos, longitudes, formato).
+- El total del pedido se calcula en el servidor con los precios del catálogo; los precios enviados por el navegador no se usan.
+- Los archivos JSON se leen con nombres fijos, nunca con rutas armadas con datos del usuario (protección contra *path traversal*).
+- La API key se guarda en la variable de entorno `API_KEY` y se compara en tiempo constante.
+- Solo se piden los datos necesarios y con consentimiento explícito (Ley N° 29733).
+- El repositorio no contiene `node_modules`, claves ni datos de clientes.
+
+## Anexos
+
+- Video demo: https://drive.google.com/file/d/1vLkFyHmmm7zASyIoJb64Hti1F22VWUPx/view?usp=sharing
+- informe final: https://docs.google.com/document/d/1X2MqRTa87qfU-fF1rqcNgR-lkJShmqGv/edit?usp=sharing&ouid=100183648397978686398&rtpof=true&sd=true
 
 ## Equipo
 - Pedro Oria  | Product Owner
 - Walter Vega | Desarrollador Front-en
 - Max Lazaro  | Desarrollador back-end
 - Diogo Jara  | QA y Documentación
-
-## Uso de IA
-Documentar las herramientas utilizadas, sus usos y cómo se verificaron las sugerencias, según las indicaciones del curso.

@@ -1,6 +1,5 @@
 // assets/js/catalogo.js
 // Catálogo: carga los productos desde la API (GET /api/productos) y los muestra.
-
 let PRODUCTS = [];
 
 const catalog = document.getElementById('catalog');
@@ -19,6 +18,14 @@ async function cargarProductos() {
   } catch (err) {
     catalog.textContent = 'No pudimos cargar la carta. Intenta nuevamente en unos minutos.';
   }
+}
+
+// Foto del plato si existe; si no, el emoji
+function imagenDe(p) {
+  if (p.image) {
+    return `<img class="product-img" src="/assets/images/${p.image}" alt="Foto de ${p.name}" loading="lazy">`;
+  }
+  return `<div class="product-symbol" aria-hidden="true">${p.emoji}</div>`;
 }
 
 // Dibuja las tarjetas según la búsqueda y la categoría elegidas
@@ -40,7 +47,7 @@ function renderProducts() {
         (p) => `
           <div class="col-sm-6 col-lg-4">
             <article class="product-card">
-              <div class="product-symbol" aria-hidden="true">${p.emoji}</div>
+              ${imagenDe(p)}
               <h2 class="h4">${p.name}</h2>
               <p>${p.description}</p>
               <p class="price">${formatPrice(p.price)}</p>
